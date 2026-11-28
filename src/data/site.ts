@@ -13,7 +13,7 @@ export const site = {
   // 프로필 사진 경로 (public/ 기준, 예: '/media/profile.jpg'). 없으면 null
   photo: null as string | null,
   links: [
-    { label: '이메일', url: 'mailto:EMAIL@example.com' },
+    { label: '이메일', url: 'mailto:cgs09045@koreatech.ac.kr' },
     { label: 'GitHub', url: 'https://github.com/minchang-kang' },
     { label: 'CV', url: '/cv.pdf' },
   ],
