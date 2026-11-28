@@ -15,6 +15,7 @@ export const site = {
   links: [
     { label: '이메일', url: 'mailto:cgs09045@koreatech.ac.kr' },
     { label: 'GitHub', url: 'https://github.com/minchang-kang' },
-    { label: 'CV', url: '/cv.pdf' },
+    // TODO(minchang-kang): public/cv.pdf를 추가한 뒤 주석을 해제한다.
+    // { label: 'CV', url: '/cv.pdf' },
   ],
 };
