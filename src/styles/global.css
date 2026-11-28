@@ -9,6 +9,7 @@
   --accent-ink: #174a88;
   --highlight: #f3f7fc;
   --media-bg: #eef1f4;
+  --photo-filter: none;
 }
 
 /* JS가 없을 때나 사용자가 고르지 않았을 때는 OS 설정을 따름 */
@@ -23,6 +24,7 @@
     --accent-ink: #a6c8f6;
     --highlight: #1b2129;
     --media-bg: #20252c;
+    --photo-filter: brightness(0.88);
   }
 }
 
@@ -36,6 +38,7 @@
   --accent-ink: #a6c8f6;
   --highlight: #1b2129;
   --media-bg: #20252c;
+  --photo-filter: brightness(0.88);
 }
 
 /* ---------- 기본 ---------- */
