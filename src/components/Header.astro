@@ -18,7 +18,7 @@ import ThemeToggle from './ThemeToggle.astro';
       ))}
     </ul>
   </div>
-  {site.photo && <img class="photo" src={site.photo} alt={`${site.name} 사진`} width="180" height="180" />}
+  {site.photo && <img class="photo" src={site.photo} alt={`${site.name} 사진`} width="150" height="200" />}
 </header>
 
 <style>
@@ -29,7 +29,7 @@ import ThemeToggle from './ThemeToggle.astro';
   }
 
   .intro.has-photo {
-    grid-template-columns: 1fr 11.25rem;
+    grid-template-columns: 1fr 9.375rem;
   }
 
   .name-row {
@@ -52,11 +52,14 @@ import ThemeToggle from './ThemeToggle.astro';
     max-width: 38rem;
   }
 
+  /* 여권/증명사진(3.5:4.5)이 거의 잘리지 않도록 3:4 세로 틀을 쓴다. */
   .photo {
-    width: 11.25rem;
-    height: 11.25rem;
+    width: 9.375rem;
+    aspect-ratio: 3 / 4;
+    height: auto;
     object-fit: cover;
-    border-radius: 50%;
+    object-position: center top;
+    border-radius: 0.5rem;
   }
 
   @media (max-width: 640px) {
@@ -65,8 +68,7 @@ import ThemeToggle from './ThemeToggle.astro';
     }
     .photo {
       order: -1;
-      width: 8rem;
-      height: 8rem;
+      width: 6.75rem;
     }
   }
 </style>

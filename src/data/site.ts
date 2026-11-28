@@ -11,7 +11,7 @@ export const site = {
     '실제 하드웨어 위에서 동작하는 AI 시스템을 만드는 데 관심이 있습니다. 모방학습, 강화학습, 그리고 이를 로봇에 올리는 시스템 통합 전 과정을 다룹니다.',
   ],
   // 프로필 사진 경로 (public/ 기준, 예: '/media/profile.jpg'). 없으면 null
-  photo: null as string | null,
+  photo: '/media/profile.jpg' as string | null,
   links: [
     { label: '이메일', url: 'mailto:cgs09045@koreatech.ac.kr' },
     { label: 'GitHub', url: 'https://github.com/minchang-kang' },
