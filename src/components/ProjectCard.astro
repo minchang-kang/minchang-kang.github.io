@@ -1,0 +1,114 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import { formatPeriod } from '../lib/format';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, period, role, tags, media, links, featured, hasDetail } = project.data;
+const detailUrl = hasDetail ? `/projects/${project.id}/` : null;
+---
+
+<article class:list={['project', { featured }]}>
+  {
+    detailUrl ? (
+      <a class="media-link" href={detailUrl} tabindex="-1" aria-hidden="true">
+        <Media media={media} />
+      </a>
+    ) : (
+      <Media media={media} />
+    )
+  }
+  <div class="body">
+    <h3 class="title">
+      {detailUrl ? <a href={detailUrl}>{title}</a> : title}
+    </h3>
+    <p class="meta muted">
+      <span>{formatPeriod(period)}</span>
+      <span>{role}</span>
+    </p>
+    <p class="summary">{summary}</p>
+    {tags.length > 0 && <p class="tags muted">{tags.join(', ')}</p>}
+    {
+      (links.length > 0 || detailUrl) && (
+        <ul class="link-list">
+          {detailUrl && (
+            <li>
+              <a href={detailUrl}>자세히 보기</a>
+            </li>
+          )}
+          {links.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    margin: 0 -1.25rem;
+    border-radius: 8px;
+  }
+
+  .project.featured {
+    background: var(--highlight);
+  }
+
+  .media-link {
+    display: block;
+  }
+
+  .title {
+    margin: 0 0 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .title a {
+    color: var(--ink);
+  }
+
+  .title a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .summary {
+    margin-bottom: 0.5rem;
+  }
+
+  .tags {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .link-list {
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 640px) {
+    .project {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../data/site';
+
+interface Props {
+  publication: CollectionEntry<'publications'>;
+}
+
+const { publication } = Astro.props;
+const { title, authors, venue, year, status, links } = publication.data;
+const published = status === '게재';
+---
+
+<article class="publication">
+  <h3 class="title">{title}</h3>
+  <p class="authors">
+    {
+      authors.map((author, i) => (
+        <>
+          {author === site.authorName ? <strong>{author}</strong> : author}
+          {i < authors.length - 1 && ', '}
+        </>
+      ))
+    }
+  </p>
+  <p class="venue">
+    <em>{venue}</em>{year && `, ${year}`}
+    {!published && <span class="status">{status}</span>}
+  </p>
+  {
+    links.length > 0 && (
+      <ul class="link-list">
+        {links.map((link) => (
+          <li>
+            <a href={link.url}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .publication + .publication {
+    margin-top: 1.25rem;
+  }
+
+  .title {
+    margin: 0 0 0.125rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .authors,
+  .venue {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .authors strong {
+    font-weight: 700;
+  }
+
+  .venue {
+    color: var(--muted);
+  }
+
+  .venue em {
+    font-style: normal;
+  }
+
+  .status {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .link-list {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+</style>

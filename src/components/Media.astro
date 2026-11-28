@@ -1,0 +1,76 @@
+---
+interface Props {
+  media?: {
+    type: 'video' | 'image';
+    src: string;
+    poster?: string;
+    alt: string;
+  };
+  // 카드용(작게) 또는 상세 페이지용(크게)
+  size?: 'card' | 'wide';
+}
+
+const { media, size = 'card' } = Astro.props;
+---
+
+<div class:list={['media', size]}>
+  {
+    media?.type === 'video' ? (
+      <video
+        src={media.src}
+        poster={media.poster}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label={media.alt || undefined}
+      />
+    ) : media?.type === 'image' ? (
+      <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+    ) : (
+      <span class="placeholder">미디어 없음</span>
+    )
+  }
+</div>
+
+<script>
+  // 움직임 줄이기 설정을 켠 사용자에게는 자동재생 대신 컨트롤을 보여줌
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.media video').forEach((video) => {
+      video.pause();
+      video.removeAttribute('autoplay');
+      video.controls = true;
+    });
+  }
+</script>
+
+<style>
+  .media {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--media-bg);
+    border-radius: 6px;
+  }
+
+  .media.card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .media.wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .media video,
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+</style>

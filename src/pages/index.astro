@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import Footer from '../components/Footer.astro';
+import { byOrder } from '../lib/format';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(byOrder);
+const publications = (await getCollection('publications', ({ data }) => !data.draft)).sort(byOrder);
+---
+
+<Base>
+  <main class="page">
+    <Header />
+
+    <section class="section" aria-labelledby="projects">
+      <h2 class="section-title" id="projects">프로젝트</h2>
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </section>
+
+    {
+      publications.length > 0 && (
+        <section class="section" aria-labelledby="publications">
+          <h2 class="section-title" id="publications">논문</h2>
+          {publications.map((publication) => (
+            <PublicationItem publication={publication} />
+          ))}
+        </section>
+      )
+    }
+
+    <Footer />
+  </main>
+</Base>

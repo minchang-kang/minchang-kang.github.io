@@ -1,0 +1,141 @@
+/* ---------- 색상 토큰 ---------- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1c2024;
+  --muted: #5e6670;
+  --rule: #e3e6ea;
+  --accent: #1f5fad;
+  --accent-ink: #174a88;
+  --highlight: #f3f7fc;
+  --media-bg: #eef1f4;
+}
+
+/* JS가 없을 때나 사용자가 고르지 않았을 때는 OS 설정을 따름 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #15181c;
+    --ink: #e6e8eb;
+    --muted: #9aa3ad;
+    --rule: #2a2f36;
+    --accent: #7eb0f2;
+    --accent-ink: #a6c8f6;
+    --highlight: #1b2129;
+    --media-bg: #20252c;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15181c;
+  --ink: #e6e8eb;
+  --muted: #9aa3ad;
+  --rule: #2a2f36;
+  --accent: #7eb0f2;
+  --accent-ink: #a6c8f6;
+  --highlight: #1b2129;
+  --media-bg: #20252c;
+}
+
+/* ---------- 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* ---------- 레이아웃 ---------- */
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+.section {
+  margin-top: 3.5rem;
+}
+
+.section-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 2rem;
+  }
+  .section {
+    margin-top: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

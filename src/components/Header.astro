@@ -1,0 +1,72 @@
+---
+import { site } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="intro" class:list={[{ 'has-photo': site.photo }]}>
+  <div class="intro-text">
+    <div class="name-row">
+      <h1 class="name">{site.name}</h1>
+      <ThemeToggle />
+    </div>
+    {site.intro.map((paragraph) => <p>{paragraph}</p>)}
+    <ul class="link-list">
+      {site.links.map((link) => (
+        <li>
+          <a href={link.url}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {site.photo && <img class="photo" src={site.photo} alt={`${site.name} 사진`} width="180" height="180" />}
+</header>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .intro.has-photo {
+    grid-template-columns: 1fr 11.25rem;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .intro-text p {
+    max-width: 38rem;
+  }
+
+  .photo {
+    width: 11.25rem;
+    height: 11.25rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 640px) {
+    .intro.has-photo {
+      grid-template-columns: 1fr;
+    }
+    .photo {
+      order: -1;
+      width: 8rem;
+      height: 8rem;
+    }
+  }
+</style>
