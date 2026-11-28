@@ -25,6 +25,8 @@ npm run build    # dist/ 에 결과물 생성
 
 ## 프로젝트 추가
 
+`templates/`에 예시 파일이 있다. 이 폴더는 사이트에 포함되지 않으므로, 복사해서 `src/content/projects/` 또는 `src/content/publications/`에 넣고 수정한다.
+
 `src/content/projects/`에 마크다운 파일을 추가한다. 파일 이름이 상세 페이지 주소가 된다 (`go2-sim2real.md` → `/projects/go2-sim2real/`).
 
 ```yaml

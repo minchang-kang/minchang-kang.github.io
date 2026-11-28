@@ -15,10 +15,14 @@ const publications = (await getCollection('publications', ({ data }) => !data.dr
   <main class="page">
     <Header />
 
-    <section class="section" aria-labelledby="projects">
-      <h2 class="section-title" id="projects">프로젝트</h2>
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </section>
+    {
+      projects.length > 0 && (
+        <section class="section" aria-labelledby="projects">
+          <h2 class="section-title" id="projects">프로젝트</h2>
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </section>
+      )
+    }
 
     {
       publications.length > 0 && (
